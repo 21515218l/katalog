@@ -42,9 +42,32 @@ public partial class MainWindow : Window
         ItemsListBox.ItemsSource = displayLines.ToArray();
     }
 
+    private void ShowListScreen()
+    {
+        SubScreenHost.Content = null;
+        SubScreenHost.IsVisible = false;
+        ListScreenPanel.IsVisible = true;
+        InfoText.Text = "";
+    }
+
+    private void ShowSubScreen(UserControl screen)
+    {
+        ListScreenPanel.IsVisible = false;
+        SubScreenHost.Content = screen;
+        SubScreenHost.IsVisible = true;
+    }
+
     private void OnDetailsClick(object? sender, RoutedEventArgs e)
     {
-        InfoText.Text = "Ekran szczegółów jeszcze nie jest gotowy.";
+        int index = ItemsListBox.SelectedIndex;
+        if (index < 0 || index >= _items.Count)
+        {
+            InfoText.Text = "Wybierz najpierw pozycję z listy.";
+            return;
+        }
+
+        string[] item = _items[index];
+        ShowSubScreen(new DetailsScreen(item[0], item[1], item[2], ShowListScreen));
     }
 
     private void OnAddClick(object? sender, RoutedEventArgs e)
