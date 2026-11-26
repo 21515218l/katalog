@@ -22,13 +22,17 @@ public partial class MainWindow : Window
     {
         _items.Clear();
         var displayLines = new List<string>();
-        if (!File.Exists(DataFilePath))
+        if (File.Exists(DataFilePath))
         {
-            ItemsListBox.ItemsSource = displayLines.ToArray();
-            return;
+            ParseLines(File.ReadAllLines(DataFilePath, Encoding.UTF8), displayLines);
         }
 
-        foreach (string line in File.ReadAllLines(DataFilePath, Encoding.UTF8))
+        ItemsListBox.ItemsSource = displayLines.ToArray();
+    }
+
+    private void ParseLines(string[] lines, List<string> displayLines)
+    {
+        foreach (string line in lines)
         {
             if (string.IsNullOrWhiteSpace(line)) continue;
             string[] parts = line.Split(';');
@@ -38,8 +42,6 @@ public partial class MainWindow : Window
                 displayLines.Add($"{parts[0]} ({parts[1]}) — ocena: {parts[2]}/10");
             }
         }
-
-        ItemsListBox.ItemsSource = displayLines.ToArray();
     }
 
     private void ShowListScreen()
@@ -72,6 +74,15 @@ public partial class MainWindow : Window
 
     private void OnAddClick(object? sender, RoutedEventArgs e)
     {
-        InfoText.Text = "Formularz dodawania jeszcze nie jest gotowy.";
+        ShowSubScreen(new AddItemScreen(SaveNewItem, ShowListScreen));
+    }
+
+    private void SaveNewItem(string title, string year, string rating)
+    {
+        Directory.CreateDirectory("dane");
+        string entry = $"{title};{year};{rating}\n";
+        File.AppendAllText(DataFilePath, entry, new UTF8Encoding(false));
+        LoadItems();
+        ShowListScreen();
     }
 }
