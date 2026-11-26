@@ -77,6 +77,12 @@ public partial class MainWindow : Window
         ShowSubScreen(new AddItemScreen(SaveNewItem, ShowListScreen));
     }
 
+    private void OnCountClick(object? sender, RoutedEventArgs e)
+    {
+        var lines = File.ReadAllLines("dane/pozycje.txt");
+        CountText.Text = $"Pozycji w pliku: {lines.Length}";
+    }
+
     private void SaveNewItem(string title, string year, string rating)
     {
         Directory.CreateDirectory("dane");

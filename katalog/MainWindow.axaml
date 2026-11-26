@@ -2,20 +2,22 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="480"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="500"
         x:Class="katalog.MainWindow"
         Title="Katalog filmów — Zadanie 3.3"
         Width="520"
-        Height="480"
+        Height="500"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="20">
         <StackPanel Name="ListScreenPanel" Spacing="12">
             <TextBlock Text="Mój katalog filmów" FontSize="22" FontWeight="Bold" />
-            <ListBox Name="ItemsListBox" Height="260" />
+            <ListBox Name="ItemsListBox" Height="240" />
             <StackPanel Orientation="Horizontal" Spacing="10">
                 <Button Name="DetailsButton" Content="Szczegóły" Click="OnDetailsClick" />
                 <Button Name="AddButton" Content="Dodaj pozycję" Click="OnAddClick" />
+                <Button Click="OnCountClick">Policz</Button>
             </StackPanel>
+            <TextBlock Name="CountText" />
             <TextBlock Name="InfoText" Foreground="#F9E2AF" />
         </StackPanel>
         <ContentControl Name="SubScreenHost" IsVisible="False" />
